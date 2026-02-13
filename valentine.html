@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чи миний Valentine болох уу?</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(120deg, #ff758c, #ff7eb3, #ffb199);
+      background-size: 300% 300%;
+      animation: bgMove 8s infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 0, 90, 0.7);
+      transform: rotate(45deg);
+      animation: float 6s infinite;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 0, 90, 0.7);
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-900px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 45px 35px;
+      border-radius: 25px;
+      text-align: center;
+      width: 380px;
+      box-shadow: 0px 15px 40px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(10px);
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff2d6f;
+      font-size: 24px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      text-shadow: 0px 0px 10px rgba(255, 45, 111, 0.3);
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .btn-container {
+      position: relative;
+      height: 140px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.25s;
+      font-weight: bold;
+    }
+
+    .yes {
+      background: linear-gradient(45deg, #ff2d6f, #ff6aa2);
+      color: white;
+      left: 60px;
+      top: 40px;
+      box-shadow: 0px 0px 15px rgba(255, 45, 111, 0.5);
+    }
+
+    .yes:hover {
+      transform: scale(1.12);
+      box-shadow: 0px 0px 25px rgba(255, 45, 111, 0.9);
+    }
+
+    .no {
+      background: #eee;
+      color: #333;
+      left: 220px;
+      top: 40px;
+      box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+    }
+
+    .no:hover {
+      background: #ccc;
+    }
+
+    .message {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff2d6f;
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sparkle */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkleMove 3s infinite;
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: scale(0.5); opacity: 0.2; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(0.5); opacity: 0.2; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Hearts -->
+  <div class="heart" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="heart" style="left: 20%; animation-delay: 2s;"></div>
+  <div class="heart" style="left: 35%; animation-delay: 1s;"></div>
+  <div class="heart" style="left: 50%; animation-delay: 3s;"></div>
+  <div class="heart" style="left: 65%; animation-delay: 0.5s;"></div>
+  <div class="heart" style="left: 80%; animation-delay: 4s;"></div>
+  <div class="heart" style="left: 95%; animation-delay: 1.5s;"></div>
+
+  <!-- Sparkles -->
+  <div class="sparkle" style="top: 20%; left: 15%;"></div>
+  <div class="sparkle" style="top: 30%; left: 80%;"></div>
+  <div class="sparkle" style="top: 70%; left: 20%;"></div>
+  <div class="sparkle" style="top: 85%; left: 70%;"></div>
+
+  <div class="card">
+    <h1> Надтай хамт Valentine-аа 474 өдөр буюу 2 сарын 22-нд тэмдэглэх үү? </h1>
+    <p>Хайр нь чамдаа зөндөө их хайртай шүү </p>
+
+    <div class="btn-container">
+      <button class="yes" onclick="sayYes()">Тийм </button>
+      <button class="no" id="noBtn">Үгүй </button>
+    </div>
+
+    <div class="message" id="msg"></div>
+  </div>
+
+  <script>
+    function sayYes() {
+      const msg = document.getElementById("msg");
+      msg.style.display = "block";
+      msg.innerHTML = " Яааа хөөрхөн... Чи миний өдрийг аз жаргалтай болголоо ";
+
+      createHearts(20);
+    }
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", function () {
+      const container = document.querySelector(".btn-container");
+
+      const maxX = container.clientWidth - noBtn.clientWidth;
+      const maxY = container.clientHeight - noBtn.clientHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    noBtn.addEventListener("click", function () {
+      const msg = document.getElementById("msg");
+      msg.style.display = "block";
+      msg.innerHTML = " Үгүй гэж дарч үзнэ гэнээ? Би гомдлоо шүү... ";
+
+      createHearts(10);
+    });
+
+    // heart burst effect
+    function createHearts(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.bottom = "-20px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        heart.style.opacity = Math.random();
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
